@@ -111,7 +111,7 @@ export function AdminLogin({
               </div>
               <div className="flex items-center gap-2.5">
                 <MapPin className="h-4 w-4 shrink-0 text-[var(--adm-icon)]" />
-                <span>Lounge Realizart · Fortaleza – CE</span>
+                <span>Lounge Conceito Show · Fortaleza – CE</span>
               </div>
             </div>
           </div>

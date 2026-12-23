@@ -356,7 +356,7 @@ export function Final({
                   <MapPin className="h-4.5 w-4.5 sm:h-5 sm:w-5" strokeWidth={1.65} aria-hidden="true" />
                 </span>
                 <span className="font-display text-left text-[14.5px] font-semibold leading-[1.2] text-title sm:text-[16.5px]">
-                  Lounge Realizart
+                  Lounge Conceito Show
                   <br />
                   <span className="font-medium text-subtitle">Fortaleza – CE</span>
                 </span>

@@ -296,7 +296,7 @@ export function AdminLayout({
           </div>
           <p className="mt-1 text-xs font-semibold text-[var(--adm-ink)]">20 Fev 2027 · 16h30</p>
           <p className="mt-0.5 truncate text-[11px] text-[var(--adm-ink-secondary)]">
-            Lounge Realizart · Fortaleza
+            Lounge Conceito Show · Fortaleza
           </p>
         </div>
 

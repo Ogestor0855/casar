@@ -2,7 +2,7 @@ import { ArrowRight, CalendarDays, ChevronsDown, Clock, MapPin } from 'lucide-re
 import { VenueCarousel } from '../components/bigday/VenueCarousel';
 import { siteConfig } from '../config/site';
 
-const LOUNGE_REALIZART_MAPS_URL =
+const LOUNGE_CONCEITO_SHOW_MAPS_URL =
   'https://maps.google.com/maps/place//data=!4m2!3m1!1s0x7c735ef032d79ef:0x7d80b9d6dcb0c893?entry=s&sa=X&ved=2ahUKEwiM9vaavNuYAxVKkZUCHeBrL7EQ4kB6BAgWEAA&hl=pt';
 
 /** Símbolo de alianças entrelaçadas com pequeno coração no topo em dourado envelhecido (#B88646). */
@@ -81,7 +81,7 @@ function TitleHeartFlourish() {
   );
 }
 
-/** Pequeno ramo de louro dourado ladeando o nome "Lounge Realizart". */
+/** Pequeno ramo de louro dourado ladeando o nome "Lounge Conceito Show". */
 function VenueLaurelSprig({ flip = false }: { flip?: boolean }) {
   return (
     <svg
@@ -300,12 +300,12 @@ export function BigDay({ onNavigate }: { onNavigate: (id: string) => void }) {
           </p>
         </div>
 
-        {/* 3. CARROSSEL CINEMATOGRÁFICO DO LOUNGE REALIZART (centro nítido + laterais desfocadas) */}
+        {/* 3. CARROSSEL CINEMATOGRÁFICO DO LOUNGE CONCEITO SHOW (centro nítido + laterais desfocadas) */}
         <div className="-mx-4 mt-4 w-[calc(100%+2rem)] sm:mx-0 sm:mt-5 sm:w-full">
           <VenueCarousel />
         </div>
 
-        {/* 4. IDENTIFICAÇÃO DO LOCAL: LOCAL DO EVENTO / Lounge Realizart */}
+        {/* 4. IDENTIFICAÇÃO DO LOCAL: LOCAL DO EVENTO / Lounge Conceito Show */}
         <div className="mt-4 flex w-full max-w-[540px] flex-col items-center sm:mt-5 sm:max-w-[680px] lg:max-w-[780px]">
           <div className="flex w-full max-w-[360px] items-center justify-center gap-3 sm:max-w-[440px]">
             <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#B88646]/85" />
@@ -318,7 +318,7 @@ export function BigDay({ onNavigate }: { onNavigate: (id: string) => void }) {
           <div className="mt-2.5 flex items-center justify-center gap-2 sm:mt-3 sm:gap-3">
             <VenueLaurelSprig />
             <h2 className="font-display text-[2.2rem] font-semibold leading-[1.06] tracking-[0.01em] text-title min-[390px]:text-[2.5rem] sm:text-[3.1rem]">
-              Lounge Realizart
+              Lounge Conceito Show
             </h2>
             <VenueLaurelSprig flip />
           </div>
@@ -372,7 +372,7 @@ export function BigDay({ onNavigate }: { onNavigate: (id: string) => void }) {
                 ENDEREÇO
               </span>
               <span className="font-display mt-1 text-[1.18rem] font-bold leading-[1.2] text-title min-[420px]:text-[1.06rem] sm:text-[1.28rem]">
-                Lounge Realizart
+                Lounge Conceito Show
                 <br />
                 Fortaleza – CE
               </span>
@@ -383,7 +383,7 @@ export function BigDay({ onNavigate }: { onNavigate: (id: string) => void }) {
         {/* 6. BOTÃO DE LOCALIZAÇÃO FUNCIONAL — ENDEREÇO EXATO DO GOOGLE MAPS */}
         <div className="mt-5 flex w-full justify-center sm:mt-6">
           <a
-            href={LOUNGE_REALIZART_MAPS_URL}
+            href={LOUNGE_CONCEITO_SHOW_MAPS_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex min-h-[52px] w-full max-w-[340px] items-center justify-center gap-3 rounded-full border-[1.5px] border-[#B88646] bg-gradient-to-b from-[#653820] to-[#4A2416] px-6 py-3 font-display text-[1.18rem] font-medium tracking-[0.01em] text-[#FAF7F2] shadow-[0_10px_24px_-8px_rgba(74,36,22,0.45),inset_0_1px_0_rgba(233,221,206,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-108 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B88646] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF7F2] sm:min-h-[56px] sm:max-w-[380px] sm:text-[1.28rem]"

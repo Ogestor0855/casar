@@ -29,7 +29,7 @@ import { downloadWeddingCalendarEvent } from '../utils/calendar';
 import { recordRsvpSubmission } from '../services/weddingDataHub';
 import type { RsvpSubmission } from '../types';
 
-const LOUNGE_REALIZART_MAPS_URL =
+const LOUNGE_CONCEITO_SHOW_MAPS_URL =
   'https://maps.google.com/maps/place//data=!4m2!3m1!1s0x7c735ef032d79ef:0x7d80b9d6dcb0c893?entry=s&sa=X&ved=2ahUKEwiM9vaavNuYAxVKkZUCHeBrL7EQ4kB6BAgWEAA&hl=pt';
 
 /** Formata números brasileiros de WhatsApp progressivamente: (85) 99999-9999 ou (85) 3333-4444 (aceita cola com +55). */
@@ -351,7 +351,7 @@ export function Rsvp({ onNavigate }: { onNavigate: (id: string) => void }) {
                         <span>Salvar Agenda</span>
                       </button>
                       <a
-                        href={LOUNGE_REALIZART_MAPS_URL}
+                        href={LOUNGE_CONCEITO_SHOW_MAPS_URL}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-[#B58A50] bg-[#FAF7F2] px-3 text-xs font-semibold text-[#442416] transition-colors hover:bg-[#F0E7DC]"
@@ -651,7 +651,7 @@ export function Rsvp({ onNavigate }: { onNavigate: (id: string) => void }) {
                   LOCAL
                 </span>
                 <span className="font-display mt-1 text-[0.98rem] font-bold leading-[1.18] text-title min-[410px]:text-[1.08rem] sm:text-[1.22rem]">
-                  Lounge Realizart
+                  Lounge Conceito Show
                   <br />
                   <span className="font-medium text-subtitle">Fortaleza – CE</span>
                 </span>
@@ -661,7 +661,7 @@ export function Rsvp({ onNavigate }: { onNavigate: (id: string) => void }) {
             {/* Botão de localização no mapa (exato link Google Maps) */}
             <div className="mt-5 flex justify-center">
               <a
-                href={LOUNGE_REALIZART_MAPS_URL}
+                href={LOUNGE_CONCEITO_SHOW_MAPS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[46px] w-full max-w-[300px] items-center justify-center gap-2.5 rounded-full border-[1.4px] border-[#B58A50] bg-[#FAF7F2] px-5 py-2.5 font-display text-[1.05rem] font-semibold text-[#442416] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F0E7DC] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B58A50] sm:max-w-[330px] sm:text-[1.12rem]"

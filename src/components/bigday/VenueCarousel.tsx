@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import loungeFachada from '../../assets/bigday/lounge-realizart.webp';
+import loungeFachada from '../../assets/bigday/lounge-conceito-show.webp';
 import venue01 from '../../assets/venue/venue-01-passarela-caramanchon.webp';
 import venue02 from '../../assets/venue/venue-02-estrutura-madeira-mar.webp';
 import venue03 from '../../assets/venue/venue-03-noite-mesas-gramado.webp';
@@ -23,19 +23,19 @@ const VENUE_SLIDES: readonly VenueSlide[] = [
   {
     id: 'fachada',
     src: loungeFachada,
-    alt: 'Fachada principal do Lounge Realizart em Fortaleza',
+    alt: 'Fachada principal do Lounge Conceito Show em Fortaleza',
     objectPosition: 'object-center',
   },
   {
     id: 'passarela-caramanchon',
     src: venue01,
-    alt: 'Passarela da cerimônia com caramanchão florido de frente para o mar no Lounge Realizart',
+    alt: 'Passarela da cerimônia com caramanchão florido de frente para o mar no Lounge Conceito Show',
     objectPosition: 'object-center',
   },
   {
     id: 'estrutura-madeira-mar',
     src: venue02,
-    alt: 'Estrutura em madeira rústica à beira-mar no Lounge Realizart',
+    alt: 'Estrutura em madeira rústica à beira-mar no Lounge Conceito Show',
     objectPosition: 'object-center',
   },
   {
@@ -59,7 +59,7 @@ const VENUE_SLIDES: readonly VenueSlide[] = [
   {
     id: 'palco-bolo-mar',
     src: venue08,
-    alt: 'Cenário da mesa do bolo em frente ao mar no Lounge Realizart',
+    alt: 'Cenário da mesa do bolo em frente ao mar no Lounge Conceito Show',
     objectPosition: 'object-center',
   },
   {
@@ -77,13 +77,13 @@ const VENUE_SLIDES: readonly VenueSlide[] = [
   {
     id: 'entrada-cadeiras-gramado',
     src: venue10,
-    alt: 'Entrada e área de cadeiras no gramado do Lounge Realizart',
+    alt: 'Entrada e área de cadeiras no gramado do Lounge Conceito Show',
     objectPosition: 'object-center',
   },
   {
     id: 'noite-mesas-gramado',
     src: venue03,
-    alt: 'Recepção noturna iluminada com mesas no gramado do Lounge Realizart',
+    alt: 'Recepção noturna iluminada com mesas no gramado do Lounge Conceito Show',
     objectPosition: 'object-center',
   },
 ];
@@ -225,7 +225,7 @@ export function VenueCarousel() {
     <div
       role="region"
       aria-roledescription="carrossel"
-      aria-label="Galeria cinematográfica do Lounge Realizart"
+      aria-label="Galeria cinematográfica do Lounge Conceito Show"
       tabIndex={0}
       onKeyDown={handleKeyDown}
       onMouseEnter={() => setIsHovered(true)}
@@ -320,7 +320,7 @@ export function VenueCarousel() {
         <button
           type="button"
           onClick={() => goPrev(true)}
-          aria-label="Foto anterior do Lounge Realizart"
+          aria-label="Foto anterior do Lounge Conceito Show"
           className="absolute left-2 top-1/2 z-40 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-accent-gold/70 bg-[#FAF7F2]/92 text-title shadow-[0_8px_20px_-8px_rgba(56,37,31,0.38)] backdrop-blur-sm transition-all duration-200 hover:scale-105 hover:border-accent-gold hover:bg-[#FFFFFF] active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-title sm:left-4 sm:h-11 sm:w-11"
         >
           <ChevronLeft className="h-4.5 w-4.5 sm:h-5 sm:w-5" strokeWidth={2} aria-hidden="true" />
@@ -329,7 +329,7 @@ export function VenueCarousel() {
         <button
           type="button"
           onClick={() => goNext(true)}
-          aria-label="Próxima foto do Lounge Realizart"
+          aria-label="Próxima foto do Lounge Conceito Show"
           className="absolute right-2 top-1/2 z-40 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-accent-gold/70 bg-[#FAF7F2]/92 text-title shadow-[0_8px_20px_-8px_rgba(56,37,31,0.38)] backdrop-blur-sm transition-all duration-200 hover:scale-105 hover:border-accent-gold hover:bg-[#FFFFFF] active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-title sm:right-4 sm:h-11 sm:w-11"
         >
           <ChevronRight className="h-4.5 w-4.5 sm:h-5 sm:w-5" strokeWidth={2} aria-hidden="true" />

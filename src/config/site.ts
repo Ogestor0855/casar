@@ -8,7 +8,7 @@ export const siteConfig = {
   weddingDateISO: '2027-02-20T16:30:00-03:00',
   weddingDateLabel: '20 de Fevereiro de 2027',
   weddingTimeLabel: '16h30',
-  venueName: 'Lounge Realizart',
+  venueName: 'Lounge Conceito Show',
   venueCityState: 'Fortaleza/CE',
   venueMapUrl:
     'https://maps.google.com/maps/place//data=!4m2!3m1!1s0x7c735ef032d79ef:0x7d80b9d6dcb0c893?entry=s&sa=X&ved=2ahUKEwiM9vaavNuYAxVKkZUCHeBrL7EQ4kB6BAgWEAA&hl=pt',
