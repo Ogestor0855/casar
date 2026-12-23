@@ -1,16 +1,18 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { CheckCircle2, Sparkles, X } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Sparkles, X } from 'lucide-react';
 
 interface ToastAction {
   label: string;
   onClick: () => void;
 }
 
+type ToastTone = 'success' | 'info' | 'error';
+
 interface ToastOptions {
   title: string;
   description?: string;
   actions?: ToastAction[];
-  tone?: 'success' | 'info';
+  tone?: ToastTone;
 }
 
 interface ToastItem extends ToastOptions {
@@ -68,61 +70,79 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         style={{ paddingTop: 'calc(max(0.75rem, env(safe-area-inset-top)) + 3.5rem)' }}
         aria-live="polite"
       >
-        {toasts.map((t) => (
-          <div
-            key={t.id}
-            className="ios-island-enter ios-glass-strong pointer-events-auto w-full max-w-sm rounded-[22px] px-4 py-3 text-brown-deep"
-          >
-            <div className="flex items-start gap-3">
-              <span
-                className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border ${
-                  t.tone === 'info'
-                    ? 'border-accent-gold/55 bg-beige-soft text-icon-wood'
-                    : 'border-accent-gold bg-gradient-to-b from-[#49352C] to-[#38251F] text-[#FFFFFF]'
-                }`}
-              >
-                {t.tone === 'info' ? (
-                  <Sparkles className="h-3.5 w-3.5" strokeWidth={2} />
-                ) : (
-                  <CheckCircle2 className="h-4 w-4" strokeWidth={2.2} />
-                )}
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="text-[13px] font-semibold leading-snug text-title">{t.title}</p>
-                {t.description && <p className="mt-0.5 text-xs leading-snug text-desc-ink">{t.description}</p>}
-              </div>
-              <button
-                type="button"
-                onClick={() => dismiss(t.id)}
-                className="flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full border border-accent-gold/40 bg-beige-soft text-title transition-colors hover:bg-beige-border"
-                aria-label="Fechar aviso"
-              >
-                <X className="h-3.5 w-3.5" strokeWidth={2} />
-              </button>
-            </div>
-            {t.actions && t.actions.length > 0 && (
-              <div className="mt-2.5 flex gap-2 pl-10">
-                {t.actions.map((a, idx) => (
-                  <button
-                    key={a.label}
-                    type="button"
-                    onClick={() => {
-                      a.onClick();
-                      dismiss(t.id);
-                    }}
-                    className={`cursor-pointer rounded-full px-3 py-1.5 text-[11px] font-semibold transition-transform active:scale-95 ${
-                      idx === t.actions!.length - 1
-                        ? 'border border-[#B58A50] bg-gradient-to-b from-[#653820] to-[#442416] text-[#FFFFFF] hover:brightness-110'
-                        : 'border border-[#B58A50]/55 bg-[#FFFFFF] text-[#442416] hover:bg-[#F0E7DC]'
+        {toasts.map((t) => {
+          const isError = t.tone === 'error';
+          const isInfo = t.tone === 'info';
+
+          return (
+            <div
+              key={t.id}
+              role={isError ? 'alert' : 'status'}
+              className={`ios-island-enter ios-glass-strong pointer-events-auto w-full max-w-sm rounded-[22px] px-4 py-3 text-brown-deep ${
+                isError ? 'border-burgundy/40!' : ''
+              }`}
+            >
+              <div className="flex items-start gap-3">
+                <span
+                  className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border ${
+                    isError
+                      ? 'border-[#F3D0CD] bg-[#FDF1F0] text-burgundy'
+                      : isInfo
+                        ? 'border-accent-gold/55 bg-beige-soft text-icon-wood'
+                        : 'border-accent-gold bg-gradient-to-b from-[#49352C] to-[#38251F] text-[#FFFFFF]'
+                  }`}
+                >
+                  {isError ? (
+                    <AlertCircle className="h-4 w-4" strokeWidth={2.1} />
+                  ) : isInfo ? (
+                    <Sparkles className="h-3.5 w-3.5" strokeWidth={2} />
+                  ) : (
+                    <CheckCircle2 className="h-4 w-4" strokeWidth={2.2} />
+                  )}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p
+                    className={`text-[13px] font-semibold leading-snug ${
+                      isError ? 'text-burgundy' : 'text-title'
                     }`}
                   >
-                    {a.label}
-                  </button>
-                ))}
+                    {t.title}
+                  </p>
+                  {t.description && <p className="mt-0.5 text-xs leading-snug text-desc-ink">{t.description}</p>}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => dismiss(t.id)}
+                  className="flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full border border-accent-gold/40 bg-beige-soft text-title transition-colors hover:bg-beige-border"
+                  aria-label="Fechar aviso"
+                >
+                  <X className="h-3.5 w-3.5" strokeWidth={2} />
+                </button>
               </div>
-            )}
-          </div>
-        ))}
+              {t.actions && t.actions.length > 0 && (
+                <div className="mt-2.5 flex gap-2 pl-10">
+                  {t.actions.map((a, idx) => (
+                    <button
+                      key={a.label}
+                      type="button"
+                      onClick={() => {
+                        a.onClick();
+                        dismiss(t.id);
+                      }}
+                      className={`cursor-pointer rounded-full px-3 py-1.5 text-[11px] font-semibold transition-transform active:scale-95 ${
+                        idx === t.actions!.length - 1
+                          ? 'border border-[#B58A50] bg-gradient-to-b from-[#653820] to-[#442416] text-[#FFFFFF] hover:brightness-110'
+                          : 'border border-[#B58A50]/55 bg-[#FFFFFF] text-[#442416] hover:bg-[#F0E7DC]'
+                      }`}
+                    >
+                      {a.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          );
+        })}
       </div>
     </ToastContext.Provider>
   );
