@@ -137,7 +137,7 @@ function FunnelContent({ onOpenAdmin }: { onOpenAdmin: () => void }) {
     <div className="bg-editorial-canvas relative min-h-[100svh] text-brown-deep">
       {showSite && (
         <div className={introState === 'revealing' ? 'site-reveal-settle' : undefined}>
-          <NavMenu activeId={current.id} onNavigate={goToId} steps={STEPS} />
+          <NavMenu activeId={current.id} />
 
           <main key={current.id} className="lux-section-enter min-h-[100svh]">
             {current.id === 'inicio' && <Hero onNavigate={goToId} />}
