@@ -28,6 +28,7 @@ export const siteConfig = {
     { id: 'grande-dia', label: 'O Grande Dia' },
     { id: 'presentes', label: 'Lista de Presentes' },
     { id: 'rsvp', label: 'Confirme sua Presença' },
+    { id: 'dress-code', label: 'Dress Code' },
   ],
 } as const;
 

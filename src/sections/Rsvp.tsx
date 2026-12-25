@@ -374,11 +374,11 @@ export function Rsvp({ onNavigate }: { onNavigate: (id: string) => void }) {
                     </button>
                     <button
                       type="button"
-                      onClick={() => onNavigate('final')}
+                      onClick={() => onNavigate('dress-code')}
                       className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[#B58A50] bg-[#FAF7F2] px-4 text-sm font-medium text-[#442416] transition-colors hover:bg-[#F0E7DC]"
                     >
                       <ArrowRight className="h-4 w-4 text-[#70452E]" />
-                      <span>Encerramento</span>
+                      <span>Dress Code</span>
                     </button>
                   </div>
 

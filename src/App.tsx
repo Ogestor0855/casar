@@ -13,6 +13,7 @@ import { Gallery } from './sections/Gallery';
 import { BigDay } from './sections/BigDay';
 import { GiftShop } from './sections/GiftShop';
 import { Rsvp } from './sections/Rsvp';
+import { DressCode } from './sections/DressCode';
 import { Final } from './sections/Final';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { usePathname } from './hooks/usePathname';
@@ -145,6 +146,7 @@ function FunnelContent({ onOpenAdmin }: { onOpenAdmin: () => void }) {
             {current.id === 'grande-dia' && <BigDay onNavigate={goToId} />}
             {current.id === 'presentes' && <GiftShop onNavigate={goToId} />}
             {current.id === 'rsvp' && <Rsvp onNavigate={goToId} />}
+            {current.id === 'dress-code' && <DressCode onNavigate={goToId} />}
             {current.id === 'final' && (
               <Final
                 onRestart={() => goToStep(0)}
